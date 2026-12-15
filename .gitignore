@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Editor, logs and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local data
+*.sqlite
+*.db
