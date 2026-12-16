@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import { pool } from './db.js';
+
 
 export const app = express();
 app.disable('x-powered-by');
@@ -8,14 +10,25 @@ app.use(helmet());
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json({ limit: '20kb' }));
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'smart-time-leave-backend',
-    stage: 'sprint-1-setup'
-  });
-});
 
-app.use('/api', (_req, res) => {
-  res.status(404).json({ error: 'API endpoint not found' });
+app.get('/api/database-status', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT COUNT(*)::int AS total FROM employees'
+    );
+
+    res.json({
+      connected: true,
+      database: 'smart_time_leave',
+      employees: result.rows[0].total
+    });
+
+  } catch (error) {
+    console.error('Database error:', error.message);
+
+    res.status(503).json({
+      connected: false,
+      message: 'Database unavailable'
+    });
+  }
 });
