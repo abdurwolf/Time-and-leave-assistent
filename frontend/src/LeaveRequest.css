@@ -1,0 +1,45 @@
+.lv-page { color:#262d39; }
+.lv-page .ed-heading { margin-bottom: 20px; }
+.lv-page .ed-card h2 { font-size: 17px; margin: 0 0 14px; padding-bottom: 13px; border-bottom:1px solid #e4e5e9; }
+.lv-two-cols { display:grid; grid-template-columns: 1.5fr 1fr; gap:16px; align-items:stretch; }
+.lv-nl-card { margin-bottom:16px; }
+.lv-title { display:flex; justify-content:space-between; align-items:baseline; gap:15px; flex-wrap:wrap; }
+.lv-title h2 { flex:1; }
+.lv-coming { color:#95660c; font-size:12px; }
+.lv-label { display:flex; flex-direction:column; gap:7px; font-size:12px; font-weight:700; }
+.lv-label input, .lv-label select, .lv-label textarea { width:100%; min-width:0; border:1px solid #cbd2dc; background:#fff; border-radius:7px; padding:11px 12px; font:inherit; font-size:13px; color:#292d39; }
+.lv-label input:focus, .lv-label select:focus, .lv-label textarea:focus { border-color:#bb3434; outline:2px solid #f5c2c2; }
+.lv-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; margin: 20px 0; }
+.lv-hint { color:#667184; font-size:12px; line-height:1.65; }
+.lv-full-button { width:100%; margin-top:12px; }
+.lv-check-row { font-size:13px; padding:8px 0; line-height:1.55; }
+.lv-check-row span { color:#267146; font-weight:800; padding-right:8px; }
+.lv-muted-check span { color:#a86b11; }
+.lv-checks hr { border:0; border-top:1px solid #e4e5e9; margin:18px 0; }
+.lv-alert { border-radius:8px; border:1px solid; padding:12px 16px; font-size:13px; margin:15px 0; }
+.lv-error { background:#fff1f2; border-color:#e4a4a7; color:#99272c; }
+.lv-success { background:#f0faf2; border-color:#a5d4af; color:#22663e; display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.lv-success button { border:0; background:transparent; text-decoration:underline; color:inherit; cursor:pointer; }
+.lv-preview { background:#fff7f7; border:1px solid #e9c0c0; border-radius:8px; padding:14px; margin-top:20px; }
+.lv-preview h3 { margin:0 0 9px; font-size:14px; }
+.lv-preview p { font-size:13px; }
+.lv-validated { background:#f2faf3; padding:12px; border-radius:8px; color:#26633a; font-size:13px; }
+.lv-validated p { margin-bottom:0; }
+.lv-history-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; gap:12px; }
+.lv-history-actions label { font-size:13px; }
+.lv-history-actions select { margin-left:9px; padding:8px; border:1px solid #ccd1d9; border-radius:6px; }
+.lv-history-card { margin-bottom:18px; }
+.lv-balance-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+.lv-balance-card { border:1px solid #e4e1e2; border-top:3px solid #ca3333; border-radius:8px; padding:15px; }
+.lv-balance-card p { font-size:12px; color:#6c7281; margin:0 0 7px; }
+.lv-balance-card strong { display:block; font-size:28px; }
+.lv-balance-card span, .lv-balance-card small { display:block; color:#667184; font-size:11px; margin-top:4px; line-height:1.45; }
+.lv-history-table { min-width:650px; }
+.lv-subtext { display:block; font-size:11px; color:#758092; margin-top:5px; }
+.lv-status { border-radius:15px; padding:5px 10px; font-weight:700; font-size:11px; text-transform:capitalize; }
+.lv-status-pending { color:#94610b; background:#fff3db; }
+.lv-status-approved { color:#1b6f41; background:#e7f6eb; }
+.lv-status-rejected { color:#9e2b2b; background:#fceaea; }
+.lv-status-cancelled { color:#657184; background:#edf0f4; }
+@media(max-width:850px) { .lv-two-cols { grid-template-columns:1fr; } }
+@media(max-width:600px) { .lv-form-grid { grid-template-columns:1fr; } .lv-history-actions { flex-wrap:wrap; } }

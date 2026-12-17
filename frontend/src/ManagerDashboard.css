@@ -1,0 +1,36 @@
+/* S1-07: Wireframes 09-12; Surge client theme. All employee styles are reused. */
+.md-app .ed-content{max-width:1440px}
+.md-two-cols{display:grid;grid-template-columns:1.7fr 1fr;gap:17px}
+.md-two-cols .ed-card{min-height:340px}
+.md-two-cols .ed-card>h2,.md-detail h2,.md-review-panel h2{font-size:17px;padding-bottom:14px;border-bottom:1px solid #e4e7eb;margin-bottom:17px}
+.md-queue,.md-capacity{position:relative;padding-bottom:70px}
+.md-bottom{position:absolute;bottom:18px;left:18px;right:18px}
+.md-capacity p{font-size:14px;line-height:1.55}
+.md-muted{color:#687385;font-size:12px;line-height:1.6;margin-top:20px}
+.md-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.md-tabs{display:flex;gap:10px}
+.md-tabs button{border:1px solid #cdd2d8;background:white;border-radius:7px;padding:10px 16px;color:#354151;font-weight:700;font-size:13px}
+.md-tabs .md-tab-active{border-color:#c73636;background:#fff0f1;color:#a72a2e}
+.md-toolbar label{display:flex;align-items:center;gap:9px;font-size:13px;color:#677384}
+.md-toolbar select{border:1px solid #ccd2db;background:#fff;padding:10px;border-radius:7px;color:#292e37}
+.md-app .ed-table{min-width:650px}
+.md-status{display:inline-block;border-radius:6px;font-size:11px;padding:5px 8px;background:#f1f3f7;color:#465366;font-weight:750}
+.md-pending,.md-submitted{background:#fff5e8;color:#87570a}
+.md-approved{background:#eaf7ed;color:#256c3b}
+.md-rejected{background:#fff0f1;color:#a32731}
+.md-dl{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:17px 12px;font-size:13px;line-height:1.5}
+.md-dl dt{font-weight:750;color:#424b57}
+.md-dl dd{margin:0;overflow-wrap:anywhere}
+.md-review-panel p{font-size:13px;line-height:1.65}
+.md-warning{color:#855d1e;background:#fff8e9;border-radius:7px;padding:10px}
+.md-comment{display:flex;flex-direction:column;gap:10px;font-size:13px;font-weight:750;margin:25px 0 14px}
+.md-comment textarea{width:100%;border:1px solid #cbd2dc;border-radius:7px;resize:vertical;padding:12px;font:inherit;font-size:13px;font-weight:400}
+.md-actions{display:flex;gap:10px;margin-bottom:20px}
+.md-actions button{flex:1}
+.md-actions button:disabled{opacity:.45;cursor:not-allowed}
+.md-alert{border:1px solid;border-radius:8px;padding:12px 15px;font-size:13px;margin-bottom:14px}
+.md-error{background:#fff0f1;border-color:#e6afb5;color:#9c2330}
+.md-success{background:#edf8ef;border-color:#a9d9b0;color:#23613d}
+.md-placeholder{max-width:800px}
+@media(max-width:1050px){.md-two-cols{grid-template-columns:1fr}}
+@media(max-width:650px){.md-toolbar{align-items:stretch}.md-tabs{width:100%}.md-tabs button{flex:1}.md-dl{grid-template-columns:1fr}.md-dl dd{margin-top:-8px}}

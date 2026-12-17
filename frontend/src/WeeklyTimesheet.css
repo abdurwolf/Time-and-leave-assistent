@@ -1,0 +1,35 @@
+/* S1-05 Weekly Timesheet follows approved Wireframe 03 and Surge branding. */
+.ts-page { color: #252d38; }
+.ts-toolbar { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: -4px 0 18px; }
+.ts-week-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ts-week-controls strong { font-size: 13px; padding: 11px 13px; border: 1px solid #d8dce3; border-radius: 7px; background: #fff; }
+.ts-toolbar button { white-space: nowrap; }
+.ts-title-row { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid #e4e7eb; padding: 0 0 14px; align-items: center; }
+.ts-status { color: #697586; text-transform: capitalize; font-size: 12px; }
+.ts-status-submitted { color: #a15b10; font-weight: 700; }
+.ts-status-approved { color: #186c41; font-weight: 700; }
+.ts-status-rejected { color: #ae2d32; font-weight: 700; }
+.ts-table-card { margin-bottom: 16px; }
+.ts-table { min-width: 720px; }
+.ts-table td { vertical-align: top; }
+.ts-task { display: block; color: #738092; margin-top: 3px; font-size: 11px; font-weight: 400; }
+.ts-total { display: flex; align-items: center; justify-content: space-between; padding-top: 17px; gap: 10px; font-size: 13px; }
+.ts-bottom-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+.ts-bottom-grid .ed-card h2, .ts-add-form h2 { padding-bottom: 12px; border-bottom: 1px solid #e4e7eb; }
+.ts-bottom-grid p { font-size: 13px; line-height: 1.65; }
+.ts-submit .ed-button { width: 100%; margin-top: 13px; }
+.ts-muted { font-size: 12px; color: #677384; line-height: 1.6; }
+.ts-alert { padding: 12px 14px; border-radius: 8px; border: 1px solid; font-size: 13px; }
+.ts-alert-error { background: #fff1f1; border-color: #efb1b1; color: #af2631; }
+.ts-alert-success { background: #f1faf3; border-color: #afd4b8; color: #176637; }
+.ts-delete { border: 0; background: transparent; padding: 0; color: #b42531; font-size: 12px !important; text-decoration: underline; }
+.ts-delete:disabled { opacity: .5; cursor: not-allowed; }
+.ts-add-form { margin-bottom: 17px; }
+.ts-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px 0; }
+.ts-form-grid label { font-size: 12px; font-weight: 700; display: flex; flex-direction: column; gap: 7px; }
+.ts-form-grid input, .ts-form-grid select, .ts-form-grid textarea { min-width: 0; width: 100%; background: white; border: 1px solid #cbd2dc; border-radius: 7px; padding: 10px 11px; font: inherit; color: #242b35; font-size: 13px; }
+.ts-form-grid input:focus, .ts-form-grid select:focus, .ts-form-grid textarea:focus { outline: 2px solid #e99da2; border-color: #bf3038; }
+.ts-form-grid input:disabled, .ts-form-grid select:disabled { color: #88909a; background: #f4f5f7; }
+.ts-notes { grid-column: span 2; }
+@media (max-width: 800px) { .ts-bottom-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .ts-form-grid { grid-template-columns: 1fr; } .ts-notes { grid-column: span 1; } .ts-toolbar { align-items: stretch; } }

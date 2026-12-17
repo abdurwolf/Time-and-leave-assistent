@@ -1,0 +1,44 @@
+/* S1-08: Manager calendar aligned with Wireframe 13 and the Surge red/white theme. */
+.tc-page{width:100%}
+.tc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.tc-metric{background:#fff;border:1px solid #e0e1e4;border-top:3px solid #c73636;border-radius:10px;padding:17px 19px;min-height:106px;display:flex;flex-direction:column;gap:7px}
+.tc-metric span{color:#687385;font-size:12px}
+.tc-metric strong{font-size:25px;color:#292f3b}
+.tc-card{padding:20px}
+.tc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e4e7eb;padding-bottom:16px}
+.tc-toolbar h2,.tc-coverage h2{font-size:18px;margin:0 0 8px}
+.tc-subtitle{font-size:13px;color:#657082;margin:0}
+.tc-actions{display:flex;flex-wrap:wrap;gap:7px}
+.tc-week-btn{background:#fff;border:1px solid #cdd1d7;border-radius:7px;color:#353d4a;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.tc-week-btn:hover{border-color:#bc3434;color:#a52c2c}
+.tc-week-btn:focus-visible{outline:3px solid #e1a9a9;outline-offset:2px}
+.tc-legend{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin:14px 0;color:#5d6572;font-size:12px}
+.tc-legend span{display:inline-flex;align-items:center;gap:7px}
+.tc-legend label{margin-left:auto;display:flex;gap:7px;align-items:center;cursor:pointer}
+.tc-legend input{accent-color:#bb3434}
+.tc-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tc-dot-approved{background:#c73636}.tc-dot-pending{background:#d6a33b}.tc-dot-clear{background:#d0d5db}
+.tc-scroll{width:100%;overflow-x:auto}
+.tc-table{border-collapse:separate;border-spacing:0 7px;width:100%;min-width:840px;table-layout:fixed}
+.tc-table thead th{text-align:center;background:#f6eeee;padding:14px 8px;color:#404853;font-size:12px;font-weight:750}
+.tc-table thead th:first-child{text-align:left;width:22%;border-radius:7px 0 0 7px}
+.tc-table thead th:last-child{border-radius:0 7px 7px 0}
+.tc-table thead th span,.tc-table thead th small{display:block}
+.tc-table thead th small{font-weight:400;color:#7a828d;padding-top:3px}
+.tc-table tbody th{padding:10px 13px;text-align:left;color:#303945;font-size:13px;font-weight:600;border-bottom:1px solid #eceef0}
+.tc-table tbody th small{display:block;color:#7d8692;font-size:11px;margin-top:4px;font-weight:400}
+.tc-table tbody td{padding:5px;border-bottom:1px solid #eceef0;text-align:center;vertical-align:middle}
+.tc-day-events{display:flex;flex-direction:column;gap:5px}
+.tc-cell{display:block;border-radius:6px;border:1px solid;padding:12px 6px;line-height:1.3;font-size:12px;font-weight:700;white-space:normal}
+.tc-cell small{display:block;margin-top:4px;font-size:10px;font-weight:500;line-height:1.4}
+.tc-clear{background:#f5f7f9;border-color:#e0e4e8;color:#6f7a86;font-weight:500}
+.tc-approved{background:#fceaea;border-color:#e6b2b2;color:#ab2d33}
+.tc-pending{background:#fff6e4;border-color:#f1d38d;color:#815d15}
+.tc-holiday{display:block;font-size:10px;color:#80672d;padding:3px;background:#fdf7e8;border-radius:5px}
+.tc-disclaimer{font-size:12px;color:#707986;line-height:1.6;margin:14px 0 0}
+.tc-coverage{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:16px}
+.tc-coverage p{font-size:13px;line-height:1.6;color:#515d6a;margin:8px 0 0}
+.tc-coverage button{flex-shrink:0}
+.tc-empty,.tc-loading{padding:32px;text-align:center;font-size:13px;color:#637083}
+.tc-error{color:#962a32;background:#fff0f0;padding:12px;border:1px solid #e8b0b0;border-radius:7px}
+@media(max-width:800px){.tc-summary{grid-template-columns:1fr}.tc-coverage{align-items:stretch;flex-direction:column}.tc-legend label{margin-left:0}}
