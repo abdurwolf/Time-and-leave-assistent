@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 
-import { pool } from './db.js';
+import { pool, usingHostedDatabase } from './db.js';
 import { sessionMiddleware } from './session.js';
 import { authRouter } from './auth.js';
 import { requireRole } from './authorization.js';
@@ -11,7 +11,7 @@ import { leaveRouter } from './leave.js';
 import { managerRouter } from './manager.js';
 
 export const app = express();
-if (process.env.NETLIFY_DB_URL) app.set('trust proxy', 1);
+if (usingHostedDatabase) app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(helmet());
@@ -36,16 +36,16 @@ app.get('/api/health', async (req, res) => {
   if (process.env.DEMO_MODE === 'true') {
     try {
       const result = await pool.query("SELECT to_regclass('public.employees') IS NOT NULL AS employees, to_regclass('public.user_sessions') IS NOT NULL AS sessions");
-      return res.json({ status: 'ok', database: true, ...result.rows[0], netlifyDatabase: Boolean(process.env.NETLIFY_DB_URL) });
+      return res.json({ status: 'ok', database: true, ...result.rows[0], netlifyDatabase: usingHostedDatabase });
     } catch (error) {
-      return res.status(503).json({ status: 'degraded', database: false, code: error.code || 'DB_ERROR', netlifyDatabase: Boolean(process.env.NETLIFY_DB_URL) });
+      return res.status(503).json({ status: 'degraded', database: false, code: error.code || 'DB_ERROR', netlifyDatabase: usingHostedDatabase });
     }
   }
   res.json({ status: 'ok', service: 'smart-time-leave-backend', stage: 'sprint-1-manager-approvals', demo: false });
 });
 
 // Development-only database health check. Remove or protect before client deployment.
-if (!process.env.NETLIFY_DB_URL && process.env.NODE_ENV !== 'production') app.get('/api/database-status', async (req, res) => {
+if (!usingHostedDatabase && process.env.NODE_ENV !== 'production') app.get('/api/database-status', async (req, res) => {
   try {
     const result = await pool.query('SELECT COUNT(*)::int AS total FROM employees');
     res.json({ connected: true, database: 'smart_time_leave', employees: result.rows[0].total });
