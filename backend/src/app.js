@@ -11,6 +11,7 @@ import { leaveRouter } from './leave.js';
 import { managerRouter } from './manager.js';
 
 export const app = express();
+if (process.env.NETLIFY_DB_URL) app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(helmet());
@@ -40,7 +41,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Development-only database health check. Remove or protect before client deployment.
-app.get('/api/database-status', async (req, res) => {
+if (!process.env.NETLIFY_DB_URL && process.env.NODE_ENV !== 'production') app.get('/api/database-status', async (req, res) => {
   try {
     const result = await pool.query('SELECT COUNT(*)::int AS total FROM employees');
     res.json({ connected: true, database: 'smart_time_leave', employees: result.rows[0].total });
