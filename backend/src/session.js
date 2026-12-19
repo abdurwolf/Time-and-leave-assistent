@@ -2,7 +2,7 @@
 import 'dotenv/config';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
-import { pool } from './db.js';
+import { pool, usingHostedDatabase } from './db.js';
 
 const PgSession = connectPgSimple(session);
 
@@ -15,7 +15,7 @@ export const sessionMiddleware = session({
   store: new PgSession({
     pool,
     tableName: 'user_sessions',
-    createTableIfMissing: !process.env.NETLIFY_DB_URL
+    createTableIfMissing: !usingHostedDatabase
   }),
 
   name: 'g8.sid',
@@ -25,7 +25,7 @@ export const sessionMiddleware = session({
 
   cookie: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production' || Boolean(process.env.NETLIFY_DB_URL),
+    secure: process.env.NODE_ENV === 'production' || usingHostedDatabase,
     sameSite: 'lax',
     maxAge: 60 * 60 * 1000
   }
