@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -11,13 +12,16 @@ import { leaveRouter } from './leave.js';
 import { managerRouter } from './manager.js';
 
 export const app = express();
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(helmet());
-app.use(cors({
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
-  credentials: true
-}));
+if (process.env.NODE_ENV !== 'production') {
+  app.use(cors({
+    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    credentials: true
+  }));
+}
 app.use(express.json({ limit: '20kb' }));
 
 // Shared session and authentication
@@ -40,7 +44,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Development-only database health check. Remove or protect before client deployment.
-app.get('/api/database-status', async (req, res) => {
+if (process.env.NODE_ENV !== 'production') app.get('/api/database-status', async (req, res) => {
   try {
     const result = await pool.query('SELECT COUNT(*)::int AS total FROM employees');
     res.json({ connected: true, database: 'smart_time_leave', employees: result.rows[0].total });
@@ -54,3 +58,9 @@ app.get('/api/database-status', async (req, res) => {
 app.get('/api/manager/access-check', requireRole('Manager'), (req, res) => {
   res.json({ message: 'Manager access granted', role: 'Manager' });
 });
+
+// Serve the built frontend and API from the same origin in production.
+if (process.env.NODE_ENV === 'production') {
+  const frontendDist = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
+  app.use(express.static(frontendDist));
+}
