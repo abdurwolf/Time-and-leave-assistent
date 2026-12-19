@@ -22,3 +22,6 @@ Thumbs.db
 
 #Protect the password file
 .demo-credentials.local
+
+# Netlify local state
+.netlify/
