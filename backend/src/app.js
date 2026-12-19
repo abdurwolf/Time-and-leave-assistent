@@ -32,12 +32,16 @@ app.use('/api/leave', leaveRouter);
 // S1-07 manager-only approvals
 app.use('/api/manager', managerRouter);
 
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'smart-time-leave-backend',
-    stage: 'sprint-1-manager-approvals'
-  });
+app.get('/api/health', async (req, res) => {
+  if (process.env.DEMO_MODE === 'true') {
+    try {
+      const result = await pool.query("SELECT to_regclass('public.employees') IS NOT NULL AS employees, to_regclass('public.user_sessions') IS NOT NULL AS sessions");
+      return res.json({ status: 'ok', database: true, ...result.rows[0], netlifyDatabase: Boolean(process.env.NETLIFY_DB_URL) });
+    } catch (error) {
+      return res.status(503).json({ status: 'degraded', database: false, code: error.code || 'DB_ERROR', netlifyDatabase: Boolean(process.env.NETLIFY_DB_URL) });
+    }
+  }
+  res.json({ status: 'ok', service: 'smart-time-leave-backend', stage: 'sprint-1-manager-approvals', demo: false });
 });
 
 // Development-only database health check. Remove or protect before client deployment.
