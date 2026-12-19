@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
@@ -30,6 +31,40 @@ authRouter.post('/login', loginLimiter, async (req, res) => {
       return res.status(400).json({
         message: 'Please enter a valid email and password.'
       });
+    }
+
+    // Dedicated public demo only. Credentials are supplied by the host's
+    // secret environment variables and are never stored in the repository.
+    const demoAccounts = {
+      'employee@example.test': ['Employee', process.env.DEMO_EMPLOYEE_PASSWORD],
+      'manager@example.test': ['Manager', process.env.DEMO_MANAGER_PASSWORD]
+    };
+    const demo = process.env.DEMO_MODE === 'true'
+      && Object.hasOwn(demoAccounts, email.trim().toLowerCase())
+      ? demoAccounts[email.trim().toLowerCase()] : undefined;
+    if (demo) {
+      const [role, expected] = demo;
+      const digest = value => createHash('sha256').update(value).digest();
+      if (!expected || expected.length < 24 ||
+          !timingSafeEqual(digest(password), digest(expected))) {
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+      const person = await pool.query(
+        'SELECT employee_id, full_name, email FROM employees WHERE LOWER(email) = LOWER($1)',
+        [email.trim()]
+      );
+      if (person.rowCount !== 1) return res.status(503).json({ message: 'Demo account unavailable.' });
+      await new Promise((resolve, reject) => req.session.regenerate(error => error ? reject(error) : resolve()));
+      const employee = person.rows[0];
+      req.session.user = {
+        accountId: 'demo-' + employee.employee_id,
+        employeeId: employee.employee_id,
+        name: employee.full_name,
+        email: employee.email,
+        roles: [role]
+      };
+      await new Promise((resolve, reject) => req.session.save(error => error ? reject(error) : resolve()));
+      return res.json({ message: 'Login successful', user: req.session.user });
     }
 
     const result = await pool.query(
@@ -130,3 +165,4 @@ authRouter.post('/logout', (req, res) => {
     res.json({ message: 'Logged out successfully' });
   });
 });
+
