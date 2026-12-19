@@ -1,0 +1,8 @@
+{
+  "name": "smart-time-leave-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@netlify/database": "^2.0.6"
+  }
+}
