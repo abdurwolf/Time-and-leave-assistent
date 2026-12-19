@@ -1,1 +1,1 @@
-{"name":"smart-time-leave-functions","private":true,"type":"module","dependencies":{"serverless-http":"^3.2.0"}}
+{"name":"smart-time-leave-functions","private":true,"type":"module","dependencies":{"@netlify/aws-lambda-compat":"^3.0.1","serverless-http":"^3.2.0"}}
