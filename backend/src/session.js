@@ -15,7 +15,7 @@ export const sessionMiddleware = session({
   store: new PgSession({
     pool,
     tableName: 'user_sessions',
-    createTableIfMissing: true
+    createTableIfMissing: !process.env.NETLIFY_DB_URL
   }),
 
   name: 'g8.sid',
@@ -25,7 +25,7 @@ export const sessionMiddleware = session({
 
   cookie: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' || Boolean(process.env.NETLIFY_DB_URL),
     sameSite: 'lax',
     maxAge: 60 * 60 * 1000
   }
